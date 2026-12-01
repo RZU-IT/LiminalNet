@@ -1,6 +1,17 @@
 # Validation — 0.1.0-beta.1
 
-Updated on 2026-11-16. These results describe this build, not a guarantee of defect-free operation.
+Updated on 2026-12-02. These results describe this build, not a guarantee of defect-free operation.
+
+## Ubuntu VM recheck — 2026-12-02
+
+The Beta 1 Debian package passed a new run in Ubuntu 24.04.5, kernel 6.8.0-147-generic, using a separate QEMU/KVM overlay of the existing test VM.
+
+- Package installation, real capture of 40 loopback packets and matching recording/replay passed.
+- PCAP/PCAPNG imports, filtering and failure cases, live alerts, isolated autostart registration and terminal lifecycle passed.
+- IP and application blocking stopped real traffic in isolated network namespaces; removing the rules restored it.
+- All 34 terminal feature checkpoints passed, covering themes, custom colors, language, settings, databases, blacklist, search, favorites, sorting, details, notification delivery, mouse activation and the GitHub launcher through a test spy.
+
+This run did not repeat desktop-login autostart or native Windows tests. The available Windows template is under maintenance; no new Windows VM result is claimed. No application code or release binaries changed.
 
 ## Beta 1 — 2026-11-15
 
