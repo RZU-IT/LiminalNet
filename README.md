@@ -2,17 +2,17 @@
 
 # LiminalNet
 
-Network monitor for the terminal, built with Rust and Ratatui. Windows and Linux. Beta 1.
+Network monitor for the terminal, built with Rust and Ratatui. Windows and Linux. Beta 2.
 
 Traffic graphs, connections, hosts, services and programs, with filters, favorites, PCAP recording and imports. French and English interface, configurable colors and alerts.
 
 ## Run
 
-[Download Beta 1](https://github.com/RZU-IT/LiminalNet/releases/tag/v0.1.0-beta.1), extract the full package and launch `liminalnet.exe` on Windows or `./liminalnet` on Linux.
+[Download Beta 2](https://github.com/RZU-IT/LiminalNet/releases/tag/v0.1.0-beta.2), extract the full package and launch `liminalnet.exe` on Windows or `./liminalnet` on Linux.
 
 Windows requires [Npcap](https://npcap.com/), installed separately. Linux packages target Ubuntu 24.04 and require libpcap. Capture and firewall operations need suitable permissions.
 
-Tested on one Windows 11 PC, WSL2 and an Ubuntu 24.04 VM. Linux application blocking requires kernel features unavailable in the tested WSL environment. Process attribution is best effort; service names are inferred from ports.
+Tested on one Windows 11 PC, a Windows 11 VM, WSL2 and an Ubuntu 24.04 VM. Still a beta. Linux application blocking requires kernel features unavailable in the tested WSL environment. Process attribution is best effort; service names are inferred from ports.
 
 ## Build
 

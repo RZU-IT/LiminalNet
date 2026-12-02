@@ -1,6 +1,18 @@
-# Validation — 0.1.0-beta.1
+# Validation — 0.1.0-beta.2
 
 Updated on 2026-12-02. These results describe this build, not a guarantee of defect-free operation.
+
+## Beta 2 — Windows and Ubuntu VMs
+
+Source-screen mouse targets assumed fixed rows, but wrapped paths and filters moved their labels. Beta 2 keeps source summaries on fixed rows. Input dialogs still allow editing the complete values. The layout regression checks 80, 120 and 160 columns; native console tests also use long paths.
+
+- Ubuntu 24.04.5, kernel 6.8.0-147-generic, QEMU/KVM: package installation, capture/recording/replay, PCAP/PCAPNG imports, errors, alerts, terminal lifecycle and mouse controls passed. Actual traffic stopped under IP and dedicated-cgroup application rules and resumed after removal. Application blocking was also exercised through the TUI.
+- Windows 11 Home 25H2, build 26200.8037, VirtualBox 7.2.22 with Npcap: package installation, capture/recording/replay, import/error checks, configuration recovery, alerts and startup registration passed. The native console suite passed 37 checks, including settings navigation, source mouse controls, favorites, sorting and welcome behavior. The broader initial Windows suite passed 32 interface checkpoints.
+- Windows firewall tests use an actual persistent HTTP client and a separate WSL peer. Program rules were exercised through CLI and TUI; an unrelated control executable remained allowed. IP rules stopped both clients. Removing rules restored traffic; cleanup was checked against OS policy.
+- Actual Windows and XFCE logins started the application. After disabling autostart, the next login left it stopped. Native guest desktop screenshots were retained locally. Console-buffer/PTY records are identified separately from those screenshots.
+- Rust formatting and Clippy passed. All ten unit tests passed in the Windows VM, including live capture. The nine default Linux tests passed, followed by the privileged capture test in an isolated WSL network namespace; separate full-VM capture tests passed as well.
+
+These are specific Windows/Ubuntu VM configurations, not universal platform coverage. Test profiles, packet fixtures and raw machine evidence stay outside the release assets.
 
 ## Ubuntu VM recheck — 2026-12-02
 
@@ -61,7 +73,7 @@ The guest uses a virtual display and virtual network. This validates that Ubuntu
 - UI localization covers French and English catalogs; some technical diagnostics remain English. Additional languages are not shipped.
 - Notifications are in-application history, optional terminal bell and optional webhook. Native desktop notification delivery is not implemented.
 - Terminal graph resolution depends on available cells; the history window is 30 seconds. Service names are port-based inference, and socket-to-process correlation can legitimately be unknown or ambiguous.
-- Reverse DNS, custom databases, mouse interaction and arbitrary user palettes have not received exhaustive platform-by-platform acceptance testing. No claim of complete Sniffnet feature parity is made.
+- Custom databases, mouse controls and user palettes were exercised in the tested Windows and Ubuntu VMs. This does not cover every input, terminal or DNS environment. No claim of complete Sniffnet feature parity is made.
 - The community license is a development draft. Its resale restriction is intentional and means it is not an OSI-approved open-source license. Public release should include legal review.
 
 ## Reproduction

@@ -84,11 +84,8 @@ pub(super) fn sources(frame: &mut Frame, app: &App, area: Rect, p: Palette) {
         app.tr("traffic_previews_are_available_per_interface")
     );
     frame.render_widget(
-        Paragraph::new(text).wrap(Wrap { trim: true }).block(block(
-            app.tr("capture_options"),
-            p,
-            false,
-        )),
+        // Fixed rows match the mouse targets, even with long paths.
+        Paragraph::new(text).block(block(app.tr("capture_options"), p, false)),
         panels[1],
     );
 }

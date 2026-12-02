@@ -13,9 +13,9 @@ The optional install.sh installs the archive for the current user.
 Live capture requires suitable capture permissions. The installer prints the
 optional capability command; it does not grant permissions automatically.
 
-Firewall changes require administrative privileges. Windows firewall integration
-and native Linux application blocking still require further validation.
-WSL2 testing does not establish full native Linux compatibility.
+Firewall changes require administrative privileges. IP and application blocking
+were tested in Windows 11 and Ubuntu 24.04 VMs; see validation.md for the scope.
+WSL2 alone does not establish full native Linux compatibility.
 
 Controls and test results: usage.md and validation.md.
 License and attribution: LICENSE, DATA-SOURCES.txt and THIRD-PARTY-NOTICES.txt.
